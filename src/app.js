@@ -19,7 +19,7 @@ const googleAuthRouter = require("./routes/googleAuth");
 
 app.use(
   cors({
-    origin: "http://localhost:5173", // must match your frontend
+    origin: [process.env.CLIENT_URL || "http://localhost:5173", "https://devmatch.buzz", "https://www.devmatch.buzz"],
     credentials: true,               // allows sending cookies
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   })
