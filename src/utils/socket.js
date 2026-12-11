@@ -12,7 +12,7 @@ const getSecretRoomId = (userId, targetUserId) => {
 const initializeSocketConnection = (server) => {
   const io = socket(server, {
     cors: {
-      origin: "http://localhost:5173",
+      origin: [process.env.CLIENT_URL || "http://localhost:5173", "https://devmatch.buzz", "https://www.devmatch.buzz"],
     },
   });
 
